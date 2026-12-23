@@ -1,0 +1,53 @@
+---
+title: "Add a project"
+listing:
+  id: types
+  contents: generated/types.yml
+  template: assets/types.ejs
+  sort: false
+  page-size: 1000
+  sort-ui: false
+  filter-ui: false
+---
+
+Each project is one small file in the [`projects` folder](https://github.com/kitmacleod/learning-to-build-with-ai/tree/main/projects). To add yours, [create a new file there](https://github.com/kitmacleod/learning-to-build-with-ai/new/main/projects), name it something like `my-project.yml`, and fill in these lines:
+
+```yaml
+title: My project
+summary: One or two sentences on what it does.
+link: https://github.com/me/my-project
+access: open
+type: tool
+models: [Opus 5.6]
+tools: [Claude Code]
+by: Your name
+date: 2026-12-23
+```
+
+If you don't own this repository, GitHub will offer to open a pull request with your file. The site updates once the change is merged.
+
+## What each line means
+
+| Field | What to write |
+|---|---|
+| `title` | The project's name. |
+| `summary` | One or two sentences on what it does. |
+| `link` | Where to see it: the live version or the code. You can leave this out for a private project. |
+| `access` | `open` if anyone can see the project at its link, otherwise `private`. |
+| `type` | One of the types below. |
+| `models` | The LLMs you used, such as `[Opus 5.6, Haiku 5.5]`. |
+| `tools` | The coding agents or apps you used, such as `[Claude Code]`. List at least one model or tool. |
+| `by` | Your name, or the name you want shown. |
+| `by-link` | Optional. Your website or profile. |
+| `date` | When you made it, written as year-month-day. The site shows the month and year. |
+
+: {tbl-colwidths="[18,82]"}
+
+Everything in the file is public, even when the project is private, so leave out anything you wouldn't want people to read.
+
+## Choosing a type {#types-heading}
+
+Pick the type that best describes what you ended up with. If two fit, choose the one that describes how people use it.
+
+::: {#types}
+:::

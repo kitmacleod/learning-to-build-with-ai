@@ -1,0 +1,83 @@
+```{=html}
+<%
+const block = (p) => `<svg class="block" viewBox="0 0 64 64" aria-hidden="true" style="fill:${p["type-colour"]}"><path d="${p["type-shape"]}"/></svg>`;
+const uses = (p) => [...p.models, ...p.tools];
+const types = [...new Map(items.map((p) => [p["type-id"], p])).values()];
+const models = [...new Set(items.flatMap((p) => p.models))].sort();
+const tools = [...new Set(items.flatMap((p) => p.tools))].sort();
+const month = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+%>
+<header class="hero">
+<div class="hero-text">
+<h1>Learning to build with AI</h1>
+<p>Things built with LLMs and coding agents, and what was used to make them. Each block is one project.</p>
+</div>
+<ul class="pile" aria-label="All projects as blocks">
+<% for (const p of items) { %>
+<li data-for="<%- p.id %>"><a href="#<%- p.id %>" title="<%- p.title %>" aria-label="<%- p.title %>"><%= block(p) %></a></li>
+<% } %>
+</ul>
+</header>
+
+<form class="filters" id="filters" aria-label="Filter projects" hidden>
+<fieldset class="types">
+<legend>Type</legend>
+<label class="chip"><input type="radio" name="type" value="" checked><span>All types</span></label>
+<% for (const t of types) { %>
+<label class="chip"><input type="radio" name="type" value="<%- t["type-id"] %>"><span><%= block(t) %><%- t["type-label"] %></span></label>
+<% } %>
+</fieldset>
+<div class="row-two">
+<label class="pick">Access
+<select name="access"><option value="">Open and private</option><option value="open">Open</option><option value="private">Private</option></select>
+</label>
+<label class="pick">Built with
+<select name="uses"><option value="">Anything</option>
+<optgroup label="Tools"><% for (const u of tools) { %><option><%- u %></option><% } %></optgroup>
+<optgroup label="Models"><% for (const u of models) { %><option><%- u %></option><% } %></optgroup>
+</select>
+</label>
+<fieldset class="view">
+<legend>View</legend>
+<label><input type="radio" name="view" value="cards" checked><span>Cards</span></label>
+<label><input type="radio" name="view" value="table"><span>Table</span></label>
+</fieldset>
+</div>
+</form>
+<p id="count" class="count" role="status"></p>
+
+<div class="cards" id="view-cards">
+<% for (const p of items) { %>
+<article class="card-project" id="<%- p.id %>" data-id="<%- p.id %>" data-type="<%- p["type-id"] %>" data-access="<%- p.access %>" data-uses="<%- JSON.stringify(uses(p)) %>">
+<div class="card-top"><%= block(p) %><% if (p.example) { %><span class="example">Example, not a real project</span><% } %></div>
+<h2><% if (p.link) { %><a href="<%- p.link %>"><%- p.title %></a><% } else { %><%- p.title %><% } %></h2>
+<p class="summary"><%- p.summary %></p>
+<dl>
+<div><dt>Type</dt><dd><%- p["type-label"] %></dd></div>
+<div><dt>Built with</dt><dd><%- uses(p).join(", ") %></dd></div>
+<div><dt>Access</dt><dd><%- p.access === "open" ? "Open" : "Private" %></dd></div>
+<div><dt>Made by</dt><dd><% if (p["maker-link"]) { %><a href="<%- p["maker-link"] %>"><%- p.maker %></a><% } else { %><%- p.maker %><% } %>, <%- month(p.day) %></dd></div>
+</dl>
+</article>
+<% } %>
+</div>
+
+<div class="table-wrap" id="view-table" hidden>
+<table class="projects-table">
+<thead><tr><th scope="col">Project</th><th scope="col">Type</th><th scope="col">Models</th><th scope="col">Tools</th><th scope="col">Access</th><th scope="col">Made by</th><th scope="col">Date</th></tr></thead>
+<tbody>
+<% for (const p of items) { %>
+<tr data-id="<%- p.id %>">
+<th scope="row"><% if (p.link) { %><a href="<%- p.link %>"><%- p.title %></a><% } else { %><%- p.title %><% } %><% if (p.example) { %> <span class="example">Example</span><% } %></th>
+<td><span class="type-cell"><%= block(p) %><%- p["type-label"] %></span></td>
+<td><%- p.models.join(", ") %></td>
+<td><%- p.tools.join(", ") %></td>
+<td><%- p.access === "open" ? "Open" : "Private" %></td>
+<td><%- p.maker %></td>
+<td class="day"><%- month(p.day) %></td>
+</tr>
+<% } %>
+</tbody>
+</table>
+</div>
+```

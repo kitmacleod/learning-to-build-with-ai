@@ -1,0 +1,9 @@
+title: A private dashboard
+summary: Shows how a private project looks. It has a description but no link.
+access: private
+type: analysis
+models: [Sonnet 5.6]
+tools: [Claude Code]
+by: Example
+date: 2026-12-03
+example: true

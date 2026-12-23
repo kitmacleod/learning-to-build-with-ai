@@ -1,0 +1,20 @@
+---
+title: "Learning to build with AI"
+title-block-style: none
+page-layout: full
+listing:
+  id: projects
+  contents: generated/projects.yml
+  template: assets/projects.ejs
+  sort: false
+  page-size: 1000
+  sort-ui: false
+  filter-ui: false
+include-after-body:
+  - text: <script src="assets/projects.js"></script>
+resources:
+  - assets/projects.js
+---
+
+::: {#projects}
+:::
