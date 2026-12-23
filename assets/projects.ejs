@@ -6,13 +6,15 @@ const types = [...new Map(items.map((p) => [p["type-id"], p])).values()];
 const models = [...new Set(items.flatMap((p) => p.models))].sort();
 const tools = [...new Set(items.flatMap((p) => p.tools))].sort();
 const month = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+// The pile stays about this many rows high: more projects make smaller blocks, not a taller page.
+const perRow = Math.max(6, Math.ceil(items.length / 2));
 %>
 <header class="hero">
 <div class="hero-text">
 <h1>Learning to build with AI</h1>
 <p>Things built with LLMs and coding agents, and what was used to make them. Each block is one project.</p>
 </div>
-<ul class="pile" aria-label="All projects as blocks">
+<ul class="pile" style="--per-row:<%- perRow %>" aria-label="All projects as blocks">
 <% for (const p of items) { %>
 <li data-for="<%- p.id %>"><a href="#<%- p.id %>" title="<%- p.title %>" aria-label="<%- p.title %>"><%= block(p) %></a></li>
 <% } %>
@@ -21,7 +23,7 @@ const month = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { mo
 
 <form class="filters" id="filters" aria-label="Filter projects" hidden>
 <fieldset class="types">
-<legend>Type</legend>
+<legend class="visually-hidden">Type</legend>
 <label class="chip"><input type="radio" name="type" value="" checked><span>All types</span></label>
 <% for (const t of types) { %>
 <label class="chip"><input type="radio" name="type" value="<%- t["type-id"] %>"><span><%= block(t) %><%- t["type-label"] %></span></label>
@@ -37,14 +39,14 @@ const month = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { mo
 <optgroup label="Models"><% for (const u of models) { %><option><%- u %></option><% } %></optgroup>
 </select>
 </label>
+<p id="count" class="count" role="status"></p>
 <fieldset class="view">
-<legend>View</legend>
+<legend class="visually-hidden">View</legend>
 <label><input type="radio" name="view" value="cards" checked><span>Cards</span></label>
 <label><input type="radio" name="view" value="table"><span>Table</span></label>
 </fieldset>
 </div>
 </form>
-<p id="count" class="count" role="status"></p>
 
 <div class="cards" id="view-cards">
 <% for (const p of items) { %>
