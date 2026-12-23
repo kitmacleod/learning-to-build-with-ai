@@ -1,0 +1,7 @@
+title: Species datacube explorer
+summary: A 3D view of trends by species group, UK nation and decade. It uses made-up data for now.
+access: private
+type: experiment
+tools: [Claude]
+by: Kit
+date: 2026-11-12

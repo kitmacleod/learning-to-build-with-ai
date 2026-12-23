@@ -1,0 +1,9 @@
+title: Storywall
+summary: Story mapping for 3 to 30 people in a room. The map is on a shared screen, and everyone adds to it by talking into their phone.
+link: https://github.com/kitmacleod/collaborative-user-story-mapping
+access: open
+type: app
+models: [Opus 5.6]
+tools: [Claude Code]
+by: Kit
+date: 2026-12-21

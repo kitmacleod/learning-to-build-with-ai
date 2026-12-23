@@ -1,0 +1,9 @@
+title: Future climate explorer
+summary: Pick a town and a level of global warming, and see which place already has that climate today. Covers the UK and Ireland, with a trial for large European cities.
+link: https://kitmacleod.github.io/future-climate-explorer/
+access: open
+type: app
+models: [Opus 5.6]
+tools: [Claude Code]
+by: Kit
+date: 2026-12-23
