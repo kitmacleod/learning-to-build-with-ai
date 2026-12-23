@@ -24,51 +24,57 @@ $font-size-root: 17px;
 .navbar { border: 0; }
 .navbar-title { font-family: $headings-font-family; font-weight: 600; }
 
-/* The hero is a tabletop that runs the full width, with one block per project. */
+/* The hero is a tabletop that runs the full width, with one block per project.
+   It is kept short so that projects show without scrolling. */
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
   align-items: end;
-  padding-top: 1.5rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.25rem;
   isolation: isolate;
 }
+/* Quarto leaves an empty title block above the hero. */
+main:has(.hero) > header:first-child { display: none; }
+main:has(.hero) .quarto-listing { margin-top: 0; padding-top: 0; }
 .hero::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: -9rem calc(50% - 50vw) 0;
   background: $sky;
-  border-bottom: 14px solid $floor;
+  border-bottom: 10px solid $floor;
 }
-.hero-text { padding-bottom: 4rem; }
+.hero-text { padding-bottom: 1.9rem; }
 .hero h1 {
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   font-weight: 800;
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.5rem;
   text-wrap: balance;
 }
-.hero p { font-size: 1.2rem; max-width: 34ch; margin: 0; }
+.hero p { font-size: 1.1rem; line-height: 1.4; max-width: 52ch; margin: 0; }
 .pile {
   list-style: none;
   margin: 0;
-  padding: 0 0 14px;
+  padding: 0 0 10px;
   display: flex;
   flex-wrap: wrap-reverse;
   justify-content: center;
+  justify-self: end;
+  width: 100%;
+  max-width: calc(var(--per-row) * 60px);
 }
-.pile li { transition: opacity 0.2s; }
+.pile li { width: calc(100% / var(--per-row)); transition: opacity 0.2s; }
 .pile li.dim { opacity: 0.2; }
 .pile a { display: block; }
-.pile .block { display: block; width: clamp(64px, 9vw, 116px); height: auto; margin-bottom: -6%; }
+.pile .block { display: block; width: 100%; height: auto; margin-bottom: -6%; }
 
 .filters fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-.filters legend, .pick { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; float: none; }
 .types { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip, .view label { position: relative; }
 .chip input, .view input { position: absolute; opacity: 0; }
 .chip span {
   display: inline-flex; align-items: center; gap: 0.5rem;
@@ -79,20 +85,18 @@ $font-size-root: 17px;
 }
 .chip input:checked + span { background: $ink; color: #fff; }
 .chip input:focus-visible + span, .view input:focus-visible + span { outline: 3px solid $link-color; outline-offset: 2px; }
-.row-two { display: flex; flex-wrap: wrap; gap: 1.25rem 1.5rem; align-items: end; margin-top: 1.25rem; }
-.pick { display: grid; gap: 0.35rem; margin: 0; }
+.row-two { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin: 0.75rem 0 1.25rem; }
+.pick { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 0.95rem; font-weight: 700; }
 .pick select {
   font: inherit; font-weight: 400; color: $ink; background: #fff;
-  border: 1.5px solid $muted; border-radius: 6px; padding: 0.45rem 0.6rem; min-width: 12rem;
+  border: 1.5px solid $muted; border-radius: 6px; padding: 0.4rem 0.6rem; min-width: 0; max-width: 100%;
 }
-.view { margin-left: auto !important; }
-.view { display: flex; flex-wrap: wrap; }
-.view legend { width: 100%; }
+.view { display: flex; }
 .view span { display: block; padding: 0.45rem 0.9rem; border: 1.5px solid $ink; cursor: pointer; }
 .view label:first-of-type span { border-radius: 6px 0 0 6px; border-right: 0; }
 .view label:last-of-type span { border-radius: 0 6px 6px 0; }
 .view input:checked + span { background: $ink; color: #fff; }
-.count { margin: 1.75rem 0 1rem; color: $muted; }
+.count { margin: 0 0 0 auto; color: $muted; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.5rem; }
 .card-project {
@@ -123,10 +127,19 @@ $font-size-root: 17px;
 .type-list dt { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; }
 .type-list dd { margin: 0.15rem 0 0 1.7rem; }
 
+@media (min-width: 768px) and (max-width: 991px) {
+  .row-two { gap: 0.75rem 1rem; }
+  .pick select { max-width: 8.5rem; }
+}
 @media (max-width: 767px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 2rem; }
-  .hero-text { padding-bottom: 2rem; }
-  .pile { justify-content: flex-start; }
-  .view { margin-left: 0 !important; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-text { padding-bottom: 0.9rem; }
+  .pile { justify-self: start; max-width: calc(var(--per-row) * 44px); }
+  .row-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+  .pick { display: grid; gap: 0.25rem; }
+  .count { margin: 0; }
+  .view { justify-self: end; }
+  .types { flex-wrap: nowrap; overflow-x: auto; margin-right: -1rem !important; padding: 4px !important; margin-left: -4px !important; }
+  .chip { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pile li { transition: none; } }
