@@ -1,0 +1,9 @@
+title: Environmental evidence review
+summary: A skill for reviewing environmental evidence, from literature to monitoring records, so that each claim can be traced to its source. Experimental.
+link: https://github.com/kitmacleod/environmental-evidence-review-AI-guidance
+access: open
+type: agent
+models: [GPT 6.2 Sol]
+tools: [Microsoft Copilot Premium]
+by: Kit
+date: 2026-11-28

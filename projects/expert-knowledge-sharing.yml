@@ -1,0 +1,9 @@
+title: Expert knowledge sharing
+summary: A way for an AI to interview experienced colleagues in short sessions, each ending in one knowledge note for others to use. An experimental prototype.
+link: https://github.com/kitmacleod/expert-knowledge-sharing-AI-guidance
+access: open
+type: agent
+models: [GPT 6.2 Sol]
+tools: [Microsoft Copilot Premium]
+by: Kit
+date: 2026-11-08

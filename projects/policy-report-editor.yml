@@ -1,0 +1,9 @@
+title: Policy report editor
+summary: Guidance for using AI as a senior editor of science, technical and policy reports, while experts stay the authors.
+link: https://github.com/kitmacleod/policy-report-editor-AI-guidance
+access: open
+type: agent
+models: [GPT 6.2 Sol]
+tools: [Microsoft Copilot Premium]
+by: Kit
+date: 2026-11-12
