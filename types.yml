@@ -1,0 +1,33 @@
+# The project types. Each project picks one, by its id.
+# To rename a type, change its label. To add one, copy a block; the site picks it up.
+# "shape" is an SVG path drawn in a 64 by 64 square.
+- id: app
+  label: App or website
+  meaning: Something people open and use, such as a web app, a phone app or a site.
+  colour: "#2F6FDE"
+  shape: "M4 60V4h56v56H44V40a12 12 0 0 0-24 0v20z"
+- id: tool
+  label: Tool or script
+  meaning: Something that does a job for you, such as a command line tool, a package or an automation.
+  colour: "#E2483D"
+  shape: "M4 4h56v56H4z"
+- id: analysis
+  label: Data or research
+  meaning: Something that answers a question, such as an analysis, a dashboard, a model or a dataset.
+  colour: "#1E9E6A"
+  shape: "M4 60V42h18V23h19V4h19v56z"
+- id: agent
+  label: Agent or skill
+  meaning: Something that gives an AI new abilities, such as an agent, a skill, a plugin or an MCP server.
+  colour: "#F5B81C"
+  shape: "M32 4a28 28 0 0 1 28 28v28H4V32A28 28 0 0 1 32 4z"
+- id: resource
+  label: Writing or teaching
+  meaning: Something people read or learn from, such as a guide, a course, slides or documentation.
+  colour: "#8A5BC7"
+  shape: "M32 6l30 54H2z"
+- id: experiment
+  label: Experiment
+  meaning: Something made to find out what is possible, whether or not it worked.
+  colour: "#F07FA8"
+  shape: "M4 4a56 56 0 0 1 56 56H4z"

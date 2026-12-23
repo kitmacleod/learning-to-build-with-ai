@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: scripts/build-projects.ts
+  render:
+    - index.qmd
+    - add.qmd
+
+website:
+  title: "Learning to build with AI"
+  description: "Things people have built with LLMs and coding agents, and what they used."
+  site-url: https://kitmacleod.github.io/learning-to-build-with-ai/
+  repo-url: https://github.com/kitmacleod/learning-to-build-with-ai
+  navbar:
+    left:
+      - text: Projects
+        href: index.qmd
+      - text: Add a project
+        href: add.qmd
+    tools:
+      - icon: github
+        href: https://github.com/kitmacleod/learning-to-build-with-ai
+        text: Source on GitHub
+
+lang: en-GB
+
+format:
+  html:
+    theme: [cosmo, assets/site.scss]
+    css: assets/fonts.css
+    toc: false
+    html-math-method: plain

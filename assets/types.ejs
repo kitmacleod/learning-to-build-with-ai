@@ -1,0 +1,7 @@
+```{=html}
+<dl class="type-list">
+<% for (const t of items) { %>
+<div><dt><svg class="block" viewBox="0 0 64 64" aria-hidden="true" style="fill:<%- t.colour %>"><path d="<%- t.shape %>"/></svg><%- t.label %> <code><%- t.id %></code></dt><dd><%- t.meaning %></dd></div>
+<% } %>
+</dl>
+```
