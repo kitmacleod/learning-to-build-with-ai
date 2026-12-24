@@ -1,0 +1,9 @@
+title: Comparing structured data options
+summary: A practical guide to choosing how to describe, check and exchange structured data, with worked examples in Python, R, SQL, JavaScript, Rust and Go.
+link: https://kitmacleod.github.io/comparing-structured-data-options/
+access: open
+type: resource
+models: [Opus 5.6]
+tools: [Claude Code]
+by: Kit
+date: 2026-12-24
