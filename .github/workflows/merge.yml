@@ -1,0 +1,68 @@
+# Merges a pull request once its build passes, then publishes the site.
+# It only acts on pull requests that the repository's owner opened from a
+# branch here. Everyone else's wait for the owner, and so do drafts and any
+# that change .github/.
+#
+# workflow_run always uses the copy of this file on main, so a pull request
+# can't change these rules for itself. Never check out the pull request here.
+name: Merge the owner's pull requests
+
+on:
+  workflow_run:
+    workflows: [Build and publish the site]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      BUILT: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Merge and publish
+        run: |
+          set -euo pipefail
+
+          number=$(gh api -X GET "repos/$GH_REPO/pulls" \
+            -f state=open -f base=main -f head="$OWNER:$BRANCH" \
+            --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            echo "No open pull request for this branch."
+            exit 0
+          fi
+
+          reason=$(gh api "repos/$GH_REPO/pulls/$number" | jq -r \
+            --arg owner "$OWNER" --arg built "$BUILT" '
+              if .user.login != $owner then "it was not opened by the owner"
+              elif .draft then "it is a draft"
+              elif .head.sha != $built then "it has newer commits"
+              else empty end')
+          if [ -z "$reason" ]; then
+            files=$(gh api --paginate "repos/$GH_REPO/pulls/$number/files" \
+              --jq '.[] | .filename, (.previous_filename // empty)')
+            if grep -q '^\.github/' <<< "$files"; then
+              reason="it changes .github/"
+            fi
+          fi
+          if [ -n "$reason" ]; then
+            echo "Pull request $number was left open because $reason." |
+              tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          gh pr merge "$number" --merge --match-head-commit "$BUILT"
+          # A merge made with this token doesn't start other workflows, so ask.
+          gh workflow run publish.yml --ref main
