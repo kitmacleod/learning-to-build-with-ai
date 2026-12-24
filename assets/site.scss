@@ -1,21 +1,23 @@
 /*-- scss:defaults --*/
-$ink: #1c2747;
-$sky: #dfeaf6;
-$floor: #b9cce2;
-$muted: #51607f;
+// These are the light colours. dark.scss replaces some of them for dark mode.
+$ink: #1c2747 !default;
+$sky: #dfeaf6 !default;
+$floor: #b9cce2 !default;
+$muted: #51607f !default;
+$note: #fdeebb !default;
 
-$body-bg: #ffffff;
-$body-color: $ink;
-$link-color: #1f55b8;
-$font-family-sans-serif: "Atkinson Hyperlegible", system-ui, sans-serif;
-$headings-font-family: "Gabarito", system-ui, sans-serif;
-$headings-font-weight: 700;
-$headings-color: $ink;
-$navbar-bg: $sky;
-$navbar-fg: $ink;
-$navbar-hl: #1f55b8;
-$code-color: $ink;
-$font-size-root: 17px;
+$body-bg: #ffffff !default;
+$body-color: $ink !default;
+$link-color: #1f55b8 !default;
+$font-family-sans-serif: "Atkinson Hyperlegible", system-ui, sans-serif !default;
+$headings-font-family: "Gabarito", system-ui, sans-serif !default;
+$headings-font-weight: 700 !default;
+$headings-color: $ink !default;
+$navbar-bg: $sky !default;
+$navbar-fg: $ink !default;
+$navbar-hl: $link-color !default;
+$code-color: $ink !default;
+$font-size-root: 17px !default;
 
 /*-- scss:rules --*/
 :focus-visible { outline: 3px solid $link-color; outline-offset: 3px; }
@@ -84,19 +86,19 @@ main:has(.hero) .quarto-listing { margin-top: 0; padding-top: 0; }
   border-radius: 6px;
   cursor: pointer;
 }
-.chip input:checked + span { background: $ink; color: #fff; }
+.chip input:checked + span { background: $ink; color: $body-bg; }
 .chip input:focus-visible + span, .view input:focus-visible + span { outline: 3px solid $link-color; outline-offset: 2px; }
 .row-two { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin: 0.75rem 0 1.25rem; }
 .pick { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 0.95rem; font-weight: 700; }
 .pick select {
-  font: inherit; font-weight: 400; color: $ink; background: #fff;
+  font: inherit; font-weight: 400; color: $ink; background: $body-bg;
   border: 1.5px solid $muted; border-radius: 6px; padding: 0.4rem 0.6rem; min-width: 0; max-width: 100%;
 }
 .view { display: flex; }
 .view span { display: block; padding: 0.45rem 0.9rem; border: 1.5px solid $ink; cursor: pointer; }
 .view label:first-of-type span { border-radius: 6px 0 0 6px; border-right: 0; }
 .view label:last-of-type span { border-radius: 0 6px 6px 0; }
-.view input:checked + span { background: $ink; color: #fff; }
+.view input:checked + span { background: $ink; color: $body-bg; }
 .count { margin: 0 0 0 auto; color: $muted; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.5rem; }
@@ -115,7 +117,7 @@ main:has(.hero) .quarto-listing { margin-top: 0; padding-top: 0; }
 .card-project dl div { display: grid; grid-template-columns: 6rem 1fr; padding: 0.2rem 0; }
 .card-project dt { font-weight: 400; color: $muted; }
 .card-project dd { margin: 0; }
-.example { font: 400 0.85rem/1.3 $font-family-sans-serif; color: $ink; background: #fdeebb; padding: 0.2rem 0.5rem; border-radius: 3px; }
+.example { font: 400 0.85rem/1.3 $font-family-sans-serif; color: $ink; background: $note; padding: 0.2rem 0.5rem; border-radius: 3px; }
 
 .table-wrap { overflow-x: auto; }
 .projects-table { width: 100%; border-collapse: collapse; }
@@ -133,6 +135,9 @@ main:has(.hero) .quarto-listing { margin-top: 0; padding-top: 0; }
   .pick select { max-width: 8.5rem; }
 }
 @media (max-width: 767px) {
+  /* Keeps the menu, title, tools and search button on one line. */
+  .navbar .navbar-brand-container { max-width: calc(100vw - 232px); }
+  .quarto-navbar-tools { white-space: nowrap; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .hero-text { padding-bottom: 0.9rem; }
   .pile { justify-self: start; max-width: calc(var(--per-row) * 44px); }

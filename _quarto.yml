@@ -41,7 +41,11 @@ format:
       - text: |
           <script data-goatcounter="https://learning-to-build-with-ai.goatcounter.com/count"
                   async src="//gc.zgo.at/count.js"></script>
-    theme: [cosmo, assets/site.scss]
+    # Visitors start with the light or dark setting of their device, and can switch.
+    theme:
+      light: [cosmo, assets/site.scss]
+      dark: [cosmo, assets/site.scss, assets/dark.scss]
+    respect-user-color-scheme: true
     css: assets/fonts.css
     toc: false
     html-math-method: plain
