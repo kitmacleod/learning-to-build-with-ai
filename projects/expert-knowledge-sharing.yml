@@ -1,5 +1,5 @@
 title: Expert knowledge sharing
-summary: A way for an AI to interview experienced colleagues in short sessions, each ending in one knowledge note for others to use. An experimental prototype.
+summary: A way for an AI to interview experienced colleagues in short sessions, each ending in one knowledge note for others to use. An experimental prototype. Now replaced by AI guidance.
 link: https://github.com/kitmacleod/expert-knowledge-sharing-AI-guidance
 access: open
 type: agent

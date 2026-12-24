@@ -1,6 +1,6 @@
 title: AI-ready water and environmental data
 summary: A method for assessing whether water and environmental data is ready to use with AI, and how to improve it. A working draft.
-link: https://github.com/kitmacleod/ai-ready-data
+link: https://kitmacleod.github.io/ai-ready-data/
 access: open
 type: analysis
 models: [GPT 6.2 Sol]
