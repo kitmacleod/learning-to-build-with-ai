@@ -10,6 +10,12 @@ website:
   title: "Learning to build with AI"
   description: "Things people have built with LLMs and coding agents, and what they used."
   site-url: https://kitmacleod.github.io/learning-to-build-with-ai/
+  open-graph:
+    description: "Things people have built with LLMs and coding agents, and what they used."
+  twitter-card:
+    description: "Things people have built with LLMs and coding agents, and what they used."
+  image: assets/social.png
+  image-alt: "The heading Learning to build with AI, beside coloured blocks that each stand for one project."
   repo-url: https://github.com/kitmacleod/learning-to-build-with-ai
   navbar:
     left:
@@ -26,6 +32,7 @@ lang: en-GB
 
 format:
   html:
+    canonical-url: true
     theme: [cosmo, assets/site.scss]
     css: assets/fonts.css
     toc: false

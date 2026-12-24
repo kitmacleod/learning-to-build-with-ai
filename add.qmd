@@ -8,6 +8,7 @@ listing:
   page-size: 1000
   sort-ui: false
   filter-ui: false
+description-meta: "How to add your own project to Learning to build with AI: copy a short template, fill in the title, summary, type and tools, and save it on GitHub."
 ---
 
 Each project is one small file in the [`projects` folder](https://github.com/kitmacleod/learning-to-build-with-ai/tree/main/projects). To add yours, [create a new file there](https://github.com/kitmacleod/learning-to-build-with-ai/new/main/projects), name it something like `my-project.yml`, and fill in these lines:

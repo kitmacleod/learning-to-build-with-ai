@@ -14,6 +14,7 @@ include-after-body:
   - text: <script src="assets/projects.js"></script>
 resources:
   - assets/projects.js
+description-meta: "Real projects built with large language models and coding agents: websites, apps, guides and skills, with the models and tools used to make each one."
 ---
 
 ::: {#projects}
