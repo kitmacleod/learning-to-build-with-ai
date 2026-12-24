@@ -45,8 +45,11 @@ If you don't own this repository, GitHub will offer to open a pull request with 
 | `by` | Your name, or the name you want shown. |
 | `by-link` | Optional. Your website or profile. |
 | `date` | When you made it, written as year-month-day. The site shows the month and year. |
+| `early` | Optional. Write `true` for a private project that is still a proposal, plan or mock-up. |
 
 : {tbl-colwidths="[18,82]"}
+
+Open projects are listed first, newest at the top. Private projects follow, with early ones last.
 
 Everything in the file is public, even when the project is private, so leave out anything you wouldn't want people to read.
 

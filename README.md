@@ -18,6 +18,8 @@ Edit `types.yml`. The filters, cards and "Add a project" page all read from it.
 
 Every change to `main` rebuilds and publishes the site. This needs one setting: under Settings, Pages, set the source to "GitHub Actions".
 
+Pull requests that the repository's owner opens from a branch here merge by themselves once the build passes ([`merge.yml`](.github/workflows/merge.yml)). To hold one back, open it as a draft. Pull requests from anyone else, and any that change `.github/`, wait for the owner to merge them.
+
 ## Counting visits
 
 The site counts visits with [GoatCounter](https://www.goatcounter.com), which uses no cookies. The figures are at [learning-to-build-with-ai.goatcounter.com](https://learning-to-build-with-ai.goatcounter.com). To stop counting, remove the script and the footer note from `_quarto.yml`.

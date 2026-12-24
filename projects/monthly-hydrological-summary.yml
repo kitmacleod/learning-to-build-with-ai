@@ -5,3 +5,4 @@ type: analysis
 tools: [Claude]
 by: Kit
 date: 2026-12-23
+early: true

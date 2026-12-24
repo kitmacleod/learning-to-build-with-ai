@@ -6,7 +6,7 @@ type Entry = Record<string, unknown>;
 
 const KNOWN = [
   "title", "summary", "link", "access", "type",
-  "models", "tools", "by", "by-link", "date", "example",
+  "models", "tools", "by", "by-link", "date", "early", "example",
 ];
 const REQUIRED = ["title", "summary", "access", "type", "by", "date"];
 
@@ -97,8 +97,10 @@ for (const file of files) {
   }
   const used = [p.models, p.tools].flatMap((v) => Array.isArray(v) ? v : []);
   if (used.length === 0) report(`list at least one entry in "models" or "tools".`);
-  if (p.example != null && typeof p.example !== "boolean") {
-    report(`"example" should be true or false.`);
+  for (const key of ["early", "example"]) {
+    if (p[key] != null && typeof p[key] !== "boolean") {
+      report(`"${key}" should be true or false.`);
+    }
   }
   const day = p.date == null ? null : toDay(p.date);
   if (p.date != null && !day) {
@@ -124,6 +126,7 @@ for (const file of files) {
     maker: p.by,
     "maker-link": p["by-link"] ?? "",
     day,
+    early: p.early ?? false,
     example: p.example ?? false,
   });
 }
@@ -133,9 +136,14 @@ if (problems.length > 0) {
   Deno.exit(1);
 }
 
-// Real projects first, then newest first.
+// Open projects come first, because people can look at them. Private ones
+// follow, with early-stage work last.
+const group = (p: Entry) => p.access === "open" ? 0 : p.early ? 2 : 1;
+
+// Real projects first, then by group, then newest first.
 projects.sort((a, b) =>
   Number(a.example) - Number(b.example) ||
+  group(a) - group(b) ||
   String(b.day).localeCompare(String(a.day)) ||
   String(a.title).localeCompare(String(b.title))
 );
