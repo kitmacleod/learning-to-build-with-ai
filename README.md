@@ -17,3 +17,9 @@ Edit `types.yml`. The filters, cards and "Add a project" page all read from it.
 ## Publishing
 
 Every change to `main` rebuilds and publishes the site. This needs one setting: under Settings, Pages, set the source to "GitHub Actions".
+
+## Counting visits
+
+The site counts visits with [GoatCounter](https://www.goatcounter.com), which uses no cookies. The figures are at [learning-to-build-with-ai.goatcounter.com](https://learning-to-build-with-ai.goatcounter.com). To stop counting, remove the script and the footer note from `_quarto.yml`.
+
+To leave out your own visits, open the site once in each browser you use with `#toggle-goatcounter` at the end of the address.
