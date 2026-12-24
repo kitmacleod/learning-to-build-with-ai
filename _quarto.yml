@@ -16,6 +16,9 @@ website:
     description: "Things people have built with LLMs and coding agents, and what they used."
   image: assets/social.png
   image-alt: "The heading Learning to build with AI, beside coloured blocks that each stand for one project."
+  favicon: assets/favicon.svg
+  page-footer:
+    center: "Visits are counted with [GoatCounter](https://www.goatcounter.com/help/privacy), without cookies."
   repo-url: https://github.com/kitmacleod/learning-to-build-with-ai
   navbar:
     left:
@@ -33,6 +36,11 @@ lang: en-GB
 format:
   html:
     canonical-url: true
+    include-in-header:
+      # Counts visits. The figures are at https://learning-to-build-with-ai.goatcounter.com
+      - text: |
+          <script data-goatcounter="https://learning-to-build-with-ai.goatcounter.com/count"
+                  async src="//gc.zgo.at/count.js"></script>
     theme: [cosmo, assets/site.scss]
     css: assets/fonts.css
     toc: false
