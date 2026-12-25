@@ -1,0 +1,9 @@
+title: Where to play golf
+summary: Suggests which of three golf courses in north-east Scotland to play, and when to tee off, from the weather on the day and the two days before. The scoring has not yet been checked against real rounds.
+link: https://github.com/kitmacleod/golf-weather-guide
+access: open
+type: app
+models: [Opus 5.6]
+tools: [Claude Code]
+by: Kit
+date: 2026-12-25
