@@ -6,6 +6,10 @@ A website listing things built with LLMs and coding agents, and what was used to
 
 Add one file to `projects/`. The fields are described in [`add.qmd`](add.qmd), which is also the site's "Add a project" page.
 
+## Archive a project
+
+Add `archived: true` to its file in `projects/`. The file stays as a record, but the site leaves the project out. Archiving a repository on GitHub doesn't do this by itself, so do both.
+
 ## Change the project types
 
 Edit `types.yml`. The filters, cards and "Add a project" page all read from it.
