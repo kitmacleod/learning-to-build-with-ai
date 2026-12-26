@@ -1,0 +1,9 @@
+title: Future cropping options
+summary: Tests which of six crops could suit 12 places in Great Britain now, over the next 10 years and around 2046. An early draft that no specialist has checked, and not advice.
+link: https://kitmacleod.github.io/future-cropping-options/
+access: open
+type: analysis
+models: [Opus 5.6]
+tools: [Claude Code]
+by: Kit
+date: 2026-12-26
