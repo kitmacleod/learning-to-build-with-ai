@@ -1,0 +1,9 @@
+title: UK hydrology model
+summary: An early design for a near-real-time model of UK river flows, combining several models and built on open data. No model code has been written yet.
+access: private
+type: analysis
+models: [Opus 5.6]
+tools: [Claude Code]
+by: Kit
+date: 2026-12-25
+early: true
