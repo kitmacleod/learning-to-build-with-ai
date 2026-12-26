@@ -46,6 +46,7 @@ If you don't own this repository, GitHub will offer to open a pull request with 
 | `by-link` | Optional. Your website or profile. |
 | `date` | When you made it, written as year-month-day. The site shows the month and year. |
 | `early` | Optional. Write `true` for a private project that is still a proposal, plan or mock-up. |
+| `archived` | Optional. Write `true` to take a project off the site but keep its file. |
 
 : {tbl-colwidths="[18,82]"}
 

@@ -7,6 +7,7 @@ type Entry = Record<string, unknown>;
 const KNOWN = [
   "title", "summary", "link", "access", "type",
   "models", "tools", "by", "by-link", "date", "early", "example",
+  "archived",
 ];
 const REQUIRED = ["title", "summary", "access", "type", "by", "date"];
 
@@ -15,6 +16,7 @@ const typeById = new Map(types.map((t) => [String(t.id), t]));
 
 const problems: string[] = [];
 const projects: Entry[] = [];
+let archived = 0;
 
 const isText = (v: unknown): v is string =>
   typeof v === "string" && v.trim() !== "";
@@ -97,7 +99,7 @@ for (const file of files) {
   }
   const used = [p.models, p.tools].flatMap((v) => Array.isArray(v) ? v : []);
   if (used.length === 0) report(`list at least one entry in "models" or "tools".`);
-  for (const key of ["early", "example"]) {
+  for (const key of ["early", "example", "archived"]) {
     if (p[key] != null && typeof p[key] !== "boolean") {
       report(`"${key}" should be true or false.`);
     }
@@ -108,6 +110,12 @@ for (const file of files) {
   }
 
   if (problems.length > before) continue;
+
+  // Archived projects keep their file but don't appear on the site.
+  if (p.archived) {
+    archived++;
+    continue;
+  }
 
   const type = typeById.get(String(p.type))!;
   // Names avoid Quarto's own listing fields (author, date, path), which it reformats.
@@ -159,4 +167,6 @@ Deno.writeTextFileSync(
     id, label, meaning, colour, shape,
   })) as unknown as Record<string, unknown>),
 );
-console.log(`Checked ${projects.length} projects.`);
+console.log(
+  `Checked ${files.length} projects. ${archived} archived and left out.`,
+);
