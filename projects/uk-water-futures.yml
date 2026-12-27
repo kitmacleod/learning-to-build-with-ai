@@ -1,6 +1,6 @@
 title: Water futures for the UK and Ireland
-summary: Pick a place and see how its water supply and demand are projected to change by about 2035 and 2050. It has a simple view for residents and an expert view for water professionals. First version.
-link: https://kitmacleod.github.io/uk-water-futures/
+summary: Pick a place and see how its water supply and demand are projected to change by about 2035 and 2050. It has a simple view for residents and a detailed view for water professionals. First version.
+link: https://kitmacleod.github.io/uk-ireland-water-futures/
 access: open
 type: app
 models: [Opus 5.6]
