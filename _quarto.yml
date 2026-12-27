@@ -18,6 +18,7 @@ website:
   image-alt: "The heading Learning to build with AI, beside coloured blocks that each stand for one project."
   favicon: assets/favicon.svg
   page-footer:
+    right: "[Code on GitHub](https://github.com/kitmacleod/learning-to-build-with-ai)"
     center: "Visits are counted with [GoatCounter](https://www.goatcounter.com/help/privacy), without cookies."
   repo-url: https://github.com/kitmacleod/learning-to-build-with-ai
   navbar:
