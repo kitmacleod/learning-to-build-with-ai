@@ -10,6 +10,7 @@ const month = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { mo
 // and the rest are left out when they are under 5% of the code.
 const codeBase = (p) => {
   if (!p.code) return "";
+  if (typeof p.code === "string") return p.code;
   const langs = Object.entries(p.code).sort((a, b) => b[1] - a[1]);
   if (langs.length === 0) return "Text only, no code";
   const parts = langs.slice(0, 3).map(([name, n]) => [n, name]);
@@ -18,6 +19,9 @@ const codeBase = (p) => {
   if (rest > total * 0.05) parts.push([rest, "other code"]);
   return parts.map(([n, name], i) => `${n.toLocaleString("en-GB")} ${i ? "" : n === 1 ? "line " : "lines "}of ${name}`).join(", ");
 };
+// Only for projects that open a website: the others already link to their code.
+const codeLink = (p) => p.repo && !p.link.startsWith("https://github.com/") ? `https://github.com/${p.repo}` : "";
+const stages = [...new Set(items.map((p) => p.stage))].sort();
 const access = (p) => p.access === "open" ? "Open" : "Private";
 // The pile stays about this many rows high: more projects make smaller blocks, not a taller page.
 const perRow = Math.max(6, Math.ceil(items.length / 2));
@@ -43,8 +47,8 @@ const perRow = Math.max(6, Math.ceil(items.length / 2));
 <% } %>
 </fieldset>
 <div class="row-two">
-<label class="pick">Access
-<select name="access"><option value="">Any</option><option value="open">Open</option><option value="private">Private</option></select>
+<label class="pick">Stage
+<select name="stage"><option value="">Any</option><% for (const s of stages) { %><option><%- s %></option><% } %></select>
 </label>
 <label class="pick">Built with
 <select name="uses"><option value="">Anything</option>
@@ -63,16 +67,16 @@ const perRow = Math.max(6, Math.ceil(items.length / 2));
 
 <div class="cards" id="view-cards">
 <% for (const p of items) { %>
-<article class="card-project" id="<%- p.id %>" data-id="<%- p.id %>" data-type="<%- p["type-id"] %>" data-access="<%- p.access %>" data-uses="<%- JSON.stringify(uses(p)) %>">
+<article class="card-project" id="<%- p.id %>" data-id="<%- p.id %>" data-type="<%- p["type-id"] %>" data-stage="<%- p.stage %>" data-uses="<%- JSON.stringify(uses(p)) %>">
 <% if (p.example) { %><span class="example">Example, not a real project</span><% } %>
 <div class="card-top"><%= block(p) %><h2><% if (p.link) { %><a href="<%- p.link %>"><%- p.title %></a><% } else { %><%- p.title %><% } %></h2></div>
-<p class="summary"><%- p.summary %></p>
+<div class="summary"><% if (p.picture) { %><img src="<%- p.picture %>" alt="Screenshot of <%- p.title %>" width="360" height="270" loading="lazy"><% } %><p><%- p.summary %></p></div>
 <dl>
 <div><dt>Type</dt><dd><%- p["type-label"] %></dd></div>
 <div><dt>Stage</dt><dd><%- p.stage %></dd></div>
 <div><dt>Access</dt><dd><%- access(p) %></dd></div>
-<% if (p.code) { %><div><dt>Code base</dt><dd><%- codeBase(p) %></dd></div><% } %>
-<% if (p.stars != null) { %><div><dt>GitHub stars</dt><dd><%- p.stars %></dd></div><% } %>
+<% if (p.code) { %><div><dt>Code base</dt><dd><%- codeBase(p) %><% if (codeLink(p)) { %>. <a href="<%- codeLink(p) %>" aria-label="Code for <%- p.title %>">Code</a><% } %></dd></div><% } %>
+<% if (p.stars) { %><div><dt>GitHub stars</dt><dd><%- p.stars %></dd></div><% } %>
 <div><dt>Built with</dt><dd><%- uses(p).join(", ") %></dd></div>
 <div><dt>Made by</dt><dd><% if (p["maker-link"]) { %><a href="<%- p["maker-link"] %>"><%- p.maker %></a><% } else { %><%- p.maker %><% } %>, <%- month(p.day) %></dd></div>
 </dl>
@@ -90,8 +94,8 @@ const perRow = Math.max(6, Math.ceil(items.length / 2));
 <td><span class="type-cell"><%= block(p) %><%- p["type-label"] %></span></td>
 <td><%- p.stage %></td>
 <td><%- access(p) %></td>
-<td class="code-base"><%- codeBase(p) %></td>
-<td><%- p.stars ?? "" %></td>
+<td class="code-base"><%- codeBase(p) %><% if (codeLink(p)) { %>. <a href="<%- codeLink(p) %>" aria-label="Code for <%- p.title %>">Code</a><% } %></td>
+<td><%- p.stars || "" %></td>
 <td><%- uses(p).join(", ") %></td>
 <td><%- p.maker %>, <%- month(p.day) %></td>
 </tr>

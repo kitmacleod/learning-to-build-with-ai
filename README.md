@@ -32,6 +32,12 @@ Edit `types.yml`. The filters, cards and "Add a project" page all read from it.
 
 [`scripts/repo-stats.ts`](scripts/repo-stats.ts) copies each public repository and counts the lines that aren't blank, and asks GitHub for the stars. The site is rebuilt every morning to keep these up to date. On your computer the figures are kept for a day in `generated/repo-stats.json`; delete that file to count again.
 
+The site can't read private projects, so their entry gives the figures in an optional `code` field: lines per language, such as `code: { Python: 120, CSS: 30 }`, or a few words when there is no code to count, such as `code: Written proposal`. Count them the same way, without blank lines, and update them when the project changes. Stars show only once a project has one.
+
+## Pictures
+
+A project shows a small picture when `assets/pictures` holds one named after its file, such as `assets/pictures/storywall.webp`. Use a 360 by 270 pixel screenshot, cropped to one clear part of the app. Keep them to the top few applications.
+
 ## See the site on your computer
 
 [Install Quarto](https://quarto.org/docs/get-started/), then run `quarto preview`. Every render first checks the files in `projects/` and says what to fix if one doesn't fit.

@@ -3,6 +3,7 @@ summary: A mock-up of a plain-English guide to CAMELS-GB, a dataset of river flo
 access: private
 type: guidance
 stage: suggestion
+code: { HTML: 54, CSS: 30, JavaScript: 25 }
 tools: [Claude]
 by: Kit
 date: 2026-12-22

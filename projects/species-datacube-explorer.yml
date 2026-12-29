@@ -3,6 +3,7 @@ summary: A 3D view of trends by species group, UK nation and decade. It uses mad
 access: private
 type: application
 stage: suggestion
+code: { JavaScript: 121, HTML: 28, CSS: 23 }
 tools: [Claude]
 by: Kit
 date: 2026-11-12

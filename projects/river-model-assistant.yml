@@ -3,6 +3,7 @@ summary: Lets community catchment groups ask questions about their river, try we
 access: private
 type: application
 stage: suggestion
+code: { JavaScript: 810, HTML: 82, CSS: 50 }
 tools: [Claude]
 by: Kit
 date: 2026-12-22

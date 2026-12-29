@@ -103,6 +103,7 @@ main:has(.hero) .quarto-listing { margin-top: 0; padding-top: 0; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.1rem; }
 .card-project {
+  position: relative;
   display: flex; flex-direction: column;
   border: 1.5px solid $floor; border-radius: 6px;
   padding: 1rem 1.15rem;
@@ -114,7 +115,14 @@ main:has(.hero) .quarto-listing { margin-top: 0; padding-top: 0; }
 .card-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
 .card-top .block { width: 36px; height: 36px; }
 .card-project h2 { font-size: 1.35rem; line-height: 1.15; margin: 0; padding: 0; border: 0; }
-.card-project .summary { margin: 0 0 0.75rem; line-height: 1.4; }
+/* The title's link covers the card, so a click anywhere opens the project. Other links sit above it. */
+.card-project h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.card-project h2 a:focus-visible { outline: 0; }
+.card-project h2 a:focus-visible::after { outline: 3px solid $link-color; outline-offset: 3px; }
+.card-project dd a { position: relative; z-index: 1; }
+.card-project .summary { margin: 0 0 0.75rem; line-height: 1.4; display: flow-root; }
+.card-project .summary p { margin: 0; }
+.card-project .summary img { float: right; width: 112px; height: auto; margin: 0.25rem 0 0.4rem 0.8rem; border: 1px solid $floor; border-radius: 4px; }
 .card-project dl { margin: auto 0 0; font-size: 0.95rem; line-height: 1.35; }
 .card-project dl div { display: grid; grid-template-columns: 6.25rem 1fr; padding: 0.06rem 0; }
 .card-project dt { font-weight: 400; color: $muted; }

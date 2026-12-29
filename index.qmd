@@ -3,6 +3,7 @@ title: "Learning to build with AI"
 pagetitle: "Projects made with LLMs and coding agents"
 title-block-style: none
 page-layout: full
+anchor-sections: false
 listing:
   id: projects
   contents: generated/projects.yml

@@ -15,9 +15,9 @@
     const f = new FormData(form);
     let shown = 0;
     for (const card of cards) {
-      const { id, type, access, uses } = card.dataset;
+      const { id, type, stage, uses } = card.dataset;
       const match = (!f.get("type") || f.get("type") === type) &&
-        (!f.get("access") || f.get("access") === access) &&
+        (!f.get("stage") || f.get("stage") === stage) &&
         (!f.get("uses") || JSON.parse(uses).includes(f.get("uses")));
       card.hidden = !match;
       rows.get(id).hidden = !match;
@@ -25,7 +25,7 @@
       if (match) shown++;
     }
     count.textContent = shown === 0
-      ? "No projects match. Choose a different type, access or tool."
+      ? "No projects match. Choose a different type, stage or tool."
       : `${shown} ${shown === 1 ? "project" : "projects"}`;
     const table = f.get("view") === "table";
     document.getElementById("view-cards").hidden = table;

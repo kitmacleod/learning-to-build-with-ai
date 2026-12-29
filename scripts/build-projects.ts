@@ -6,7 +6,7 @@ import { repoOf, repoStats } from "./repo-stats.ts";
 type Entry = Record<string, unknown>;
 
 const KNOWN = [
-  "title", "summary", "link", "repo", "access", "type", "stage",
+  "title", "summary", "link", "repo", "code", "access", "type", "stage",
   "models", "tools", "by", "by-link", "date", "example",
   "archived",
 ];
@@ -97,6 +97,15 @@ for (const file of files) {
       report(`"${key}" should be a full web address, starting with https://.`);
     }
   }
+  if (p.code != null) {
+    const counts = typeof p.code === "object" && !Array.isArray(p.code) &&
+      Object.values(p.code).every((n) => Number.isInteger(n) && Number(n) > 0);
+    if (!isText(p.code) && !counts) {
+      report(`"code" should be lines per language, such as { Python: 120 }, or a few words.`);
+    } else if (p.access === "open" && repoOf(p.repo ?? p.link)) {
+      report(`leave out "code": the site counts it from the public repository.`);
+    }
+  }
   for (const key of ["models", "tools"]) {
     const v = p[key];
     if (v != null && !(Array.isArray(v) && v.every(isText))) {
@@ -137,6 +146,7 @@ for (const file of files) {
     "type-shape": type.shape,
     stage: stageById.get(String(p.stage))!.label,
     repo: p.access === "open" ? repoOf(p.repo ?? p.link) : "",
+    code: p.code ?? null,
     models: p.models ?? [],
     tools: p.tools ?? [],
     maker: p.by,
@@ -185,10 +195,21 @@ projects.sort((a, b) =>
   typeRank.indexOf(String(a["type-id"])) - typeRank.indexOf(String(b["type-id"]))
 );
 
+// A project has a picture when assets/pictures holds one with its file name.
+for (const p of projects) {
+  const picture = `assets/pictures/${p.id}.webp`;
+  try {
+    Deno.statSync(picture);
+    p.picture = picture;
+  } catch {
+    p.picture = "";
+  }
+}
+
 // Lines of code and stars, for projects whose code is public on GitHub.
 const stats = await repoStats(projects.map((p) => String(p.repo)).filter(Boolean));
 for (const p of projects) {
-  p.code = stats[String(p.repo)]?.code ?? null;
+  p.code ??= stats[String(p.repo)]?.code ?? null;
   p.stars = stats[String(p.repo)]?.stars ?? null;
 }
 
