@@ -2,7 +2,8 @@ title: Environmental and public policy evidence analyst
 summary: Instructions and prompts for analysing evidence on environmental policy and decisions in the UK and Europe. A draft for testing. Now replaced by AI guidance.
 link: https://github.com/kitmacleod/environmental-and-public-policy-evidence-analyst
 access: open
-type: agent
+type: ai-guidance
+stage: prototype
 models: [GPT 6.2 Sol]
 tools: [Microsoft Copilot Premium]
 by: Kit

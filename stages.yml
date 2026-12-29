@@ -1,0 +1,11 @@
+# The stages a project can be at. Each project picks one, by its id.
+# When unsure between two, pick the earlier one.
+- id: suggestion
+  label: Suggestion
+  meaning: An idea, plan or mock-up that people can't open online yet.
+- id: prototype
+  label: Prototype
+  meaning: Online, as a site, an app or public code, but only tested by the people who made it. Most projects are here.
+- id: externally-tested
+  label: Externally tested
+  meaning: Someone outside the project has used it or checked it, and the project says who or how.

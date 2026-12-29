@@ -2,7 +2,8 @@ title: Future cropping options
 summary: Choose a county, soil and irrigation, and see which of six crops could suit now, over the next 10 years and around 2046. Covers 12 counties so far. Early work that land managers have not yet checked, and not advice.
 link: https://kitmacleod.github.io/future-cropping-options/
 access: open
-type: analysis
+type: application
+stage: prototype
 models: [Opus 5.6]
 tools: [Claude Code]
 by: Kit

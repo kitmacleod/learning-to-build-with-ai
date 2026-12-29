@@ -1,13 +1,20 @@
 ---
 title: "Add a project"
 listing:
-  id: types
-  contents: generated/types.yml
-  template: assets/types.ejs
-  sort: false
-  page-size: 1000
-  sort-ui: false
-  filter-ui: false
+  - id: types
+    contents: generated/types.yml
+    template: assets/types.ejs
+    sort: false
+    page-size: 1000
+    sort-ui: false
+    filter-ui: false
+  - id: stages
+    contents: generated/stages.yml
+    template: assets/types.ejs
+    sort: false
+    page-size: 1000
+    sort-ui: false
+    filter-ui: false
 description-meta: "How to add your own project to Learning to build with AI: copy a short template, fill in the title, summary, type and tools, and save it on GitHub."
 open-graph:
   description: "How to add your own project to Learning to build with AI: copy a short template, fill in the title, summary, type and tools, and save it on GitHub."
@@ -22,7 +29,8 @@ title: My project
 summary: One or two sentences on what it does.
 link: https://github.com/me/my-project
 access: open
-type: tool
+type: application
+stage: prototype
 models: [Opus 5.6]
 tools: [Claude Code]
 by: Your name
@@ -40,17 +48,21 @@ If you don't own this repository, GitHub will offer to open a pull request with 
 | `link` | Where to see it: the live version or the code. You can leave this out for a private project. |
 | `access` | `open` if anyone can see the project at its link, otherwise `private`. |
 | `type` | One of the types below. |
+| `stage` | One of the stages below. |
 | `models` | The LLMs you used, such as `[Opus 5.6, Haiku 5.5]`. |
 | `tools` | The coding agents or apps you used, such as `[Claude Code]`. List at least one model or tool. |
 | `by` | Your name, or the name you want shown. |
 | `by-link` | Optional. Your website or profile. |
 | `date` | When you made it, written as year-month-day. The site shows the month and year. |
-| `early` | Optional. Write `true` for a private project that is still a proposal, plan or mock-up. |
+| `repo` | Optional. The address of the code on GitHub, if the site can't work it out from a `github.com` or `github.io` link. |
+| `code` | Optional, for private projects. The lines of code per language, such as `{ Python: 120 }`, or a few words such as `Written proposal`. |
 | `archived` | Optional. Write `true` to take a project off the site but keep its file. |
 
 : {tbl-colwidths="[18,82]"}
 
-Open projects are listed first, newest at the top. Private projects follow, with early ones last.
+The site counts the lines of code and GitHub stars itself, for open projects with public code on GitHub. It leaves out blank lines, built pages and other people's libraries. The figures are updated every day, and stars show once a project has one.
+
+The page mixes the types, so that some of each show near the top. Within a type, the order comes from [`order.yml`](https://github.com/kitmacleod/learning-to-build-with-ai/blob/main/order.yml). Projects not listed there come after the ones that are, newest first.
 
 Everything in the file is public, even when the project is private, so leave out anything you wouldn't want people to read.
 
@@ -59,4 +71,11 @@ Everything in the file is public, even when the project is private, so leave out
 Pick the type that best describes what you ended up with. If two fit, choose the one that describes how people use it.
 
 ::: {#types}
+:::
+
+## Choosing a stage {#stages-heading}
+
+If you are unsure between two stages, pick the earlier one.
+
+::: {#stages}
 :::

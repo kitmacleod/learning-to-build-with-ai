@@ -101,29 +101,39 @@ main:has(.hero) .quarto-listing { margin-top: 0; padding-top: 0; }
 .view input:checked + span { background: $ink; color: $body-bg; }
 .count { margin: 0 0 0 auto; color: $muted; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.1rem; }
 .card-project {
+  position: relative;
   display: flex; flex-direction: column;
   border: 1.5px solid $floor; border-radius: 6px;
-  padding: 1.4rem;
+  padding: 1rem 1.15rem;
   scroll-margin-top: 6rem;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
 }
+.card-project:hover, .card-project:focus-within { border-color: $link-color; box-shadow: 0 0 0 1.5px $link-color; background: rgba($sky, 0.35); }
 .card-project:target { border-color: $ink; box-shadow: 0 0 0 2px $ink; }
-.card-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-.card-top .block { width: 48px; height: 48px; }
-.card-project h2 { font-size: 1.45rem; line-height: 1.15; margin: 0 0 0.5rem; padding: 0; border: 0; }
-.card-project .summary { margin: 0 0 1.25rem; }
-.card-project dl { margin: auto 0 0; font-size: 0.95rem; }
-.card-project dl div { display: grid; grid-template-columns: 6rem 1fr; padding: 0.2rem 0; }
+.card-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
+.card-top .block { width: 36px; height: 36px; }
+.card-project h2 { font-size: 1.35rem; line-height: 1.15; margin: 0; padding: 0; border: 0; }
+/* The title's link covers the card, so a click anywhere opens the project. Other links sit above it. */
+.card-project h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.card-project h2 a:focus-visible { outline: 0; }
+.card-project h2 a:focus-visible::after { outline: 3px solid $link-color; outline-offset: 3px; }
+.card-project dd a { position: relative; z-index: 1; }
+.card-project .summary { margin: 0 0 0.75rem; line-height: 1.4; display: flow-root; }
+.card-project .summary p { margin: 0; }
+.card-project .summary img { float: right; width: 112px; height: auto; margin: 0.25rem 0 0.4rem 0.8rem; border: 1px solid $floor; border-radius: 4px; }
+.card-project dl { margin: auto 0 0; font-size: 0.95rem; line-height: 1.35; }
+.card-project dl div { display: grid; grid-template-columns: 6.25rem 1fr; padding: 0.06rem 0; }
 .card-project dt { font-weight: 400; color: $muted; }
 .card-project dd { margin: 0; }
-.example { font: 400 0.85rem/1.3 $font-family-sans-serif; color: $ink; background: $note; padding: 0.2rem 0.5rem; border-radius: 3px; }
+.example { font: 400 0.85rem/1.3 $font-family-sans-serif; color: $ink; background: $note; padding: 0.2rem 0.5rem; border-radius: 3px; align-self: start; margin-bottom: 0.6rem; }
 
 .table-wrap { overflow-x: auto; }
 .projects-table { width: 100%; border-collapse: collapse; }
 .projects-table th, .projects-table td { text-align: left; vertical-align: top; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid $floor; }
 .projects-table thead th { color: $muted; font-weight: 400; }
-.projects-table .day { white-space: nowrap; }
+.projects-table .code-base { min-width: 13rem; }
 .type-cell { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
 
 .type-list div { margin-bottom: 1.1rem; }
@@ -148,4 +158,4 @@ main:has(.hero) .quarto-listing { margin-top: 0; padding-top: 0; }
   .types { flex-wrap: nowrap; overflow-x: auto; margin-right: -1rem !important; padding: 4px !important; margin-left: -4px !important; }
   .chip { flex: none; }
 }
-@media (prefers-reduced-motion: reduce) { .pile li { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pile li, .card-project { transition: none; } }

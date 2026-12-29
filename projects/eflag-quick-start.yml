@@ -1,8 +1,9 @@
 title: eFLaG quick start
 summary: A mock-up of an interactive introduction to eFLaG, a dataset of possible future river flows and groundwater in the UK.
 access: private
-type: resource
+type: guidance
+stage: suggestion
+code: { JavaScript: 54, HTML: 37, CSS: 31 }
 tools: [Claude]
 by: Kit
 date: 2026-12-23
-early: true
