@@ -1,18 +1,21 @@
 // Runs before every render. Checks each file in projects/ against the schema,
 // then writes generated/projects.yml, which the listing on index.qmd reads.
 import { parse, stringify } from "stdlib/yaml";
+import { repoOf, repoStats } from "./repo-stats.ts";
 
 type Entry = Record<string, unknown>;
 
 const KNOWN = [
-  "title", "summary", "link", "access", "type",
-  "models", "tools", "by", "by-link", "date", "early", "example",
+  "title", "summary", "link", "repo", "access", "type", "stage",
+  "models", "tools", "by", "by-link", "date", "example",
   "archived",
 ];
-const REQUIRED = ["title", "summary", "access", "type", "by", "date"];
+const REQUIRED = ["title", "summary", "access", "type", "stage", "by", "date"];
 
 const types = parse(Deno.readTextFileSync("types.yml")) as Entry[];
 const typeById = new Map(types.map((t) => [String(t.id), t]));
+const stages = parse(Deno.readTextFileSync("stages.yml")) as Entry[];
+const stageById = new Map(stages.map((s) => [String(s.id), s]));
 
 const problems: string[] = [];
 const projects: Entry[] = [];
@@ -83,10 +86,13 @@ for (const file of files) {
   if (p.type != null && !typeById.has(String(p.type))) {
     report(`"type" should be one of: ${[...typeById.keys()].join(", ")}.`);
   }
+  if (p.stage != null && !stageById.has(String(p.stage))) {
+    report(`"stage" should be one of: ${[...stageById.keys()].join(", ")}.`);
+  }
   if (p.access === "open" && p.link == null) {
     report(`an open project needs a "link".`);
   }
-  for (const key of ["link", "by-link"]) {
+  for (const key of ["link", "repo", "by-link"]) {
     if (p[key] != null && !isWebLink(p[key])) {
       report(`"${key}" should be a full web address, starting with https://.`);
     }
@@ -99,7 +105,7 @@ for (const file of files) {
   }
   const used = [p.models, p.tools].flatMap((v) => Array.isArray(v) ? v : []);
   if (used.length === 0) report(`list at least one entry in "models" or "tools".`);
-  for (const key of ["early", "example", "archived"]) {
+  for (const key of ["example", "archived"]) {
     if (p[key] != null && typeof p[key] !== "boolean") {
       report(`"${key}" should be true or false.`);
     }
@@ -129,14 +135,22 @@ for (const file of files) {
     "type-label": type.label,
     "type-colour": type.colour,
     "type-shape": type.shape,
+    stage: stageById.get(String(p.stage))!.label,
+    repo: p.access === "open" ? repoOf(p.repo ?? p.link) : "",
     models: p.models ?? [],
     tools: p.tools ?? [],
     maker: p.by,
     "maker-link": p["by-link"] ?? "",
     day,
-    early: p.early ?? false,
     example: p.example ?? false,
   });
+}
+
+const order = parse(Deno.readTextFileSync("order.yml")) as string[];
+for (const id of order) {
+  if (!files.some((f) => f.replace(/\.ya?ml$/, "") === id)) {
+    problems.push(`order.yml: "${id}" has no file in projects/.`);
+  }
 }
 
 if (problems.length > 0) {
@@ -144,17 +158,39 @@ if (problems.length > 0) {
   Deno.exit(1);
 }
 
-// Open projects come first, because people can look at them. Private ones
-// follow, with early-stage work last.
-const group = (p: Entry) => p.access === "open" ? 0 : p.early ? 2 : 1;
-
-// Real projects first, then by group, then newest first.
+// Within a type, projects follow order.yml, then newest first. The types are then
+// spread evenly through the page, so that each one shows near the top.
+const byType = new Map<unknown, Entry[]>();
+for (const p of projects) {
+  byType.set(p["type-id"], [...(byType.get(p["type-id"]) ?? []), p]);
+}
+const rank = (p: Entry) => {
+  const i = order.indexOf(String(p.id));
+  return i < 0 ? order.length : i;
+};
+const typeRank = [...typeById.keys()];
+const position = new Map<Entry, number>();
+for (const group of byType.values()) {
+  group.sort((a, b) =>
+    rank(a) - rank(b) ||
+    String(b.day).localeCompare(String(a.day)) ||
+    String(a.title).localeCompare(String(b.title))
+  );
+  group.forEach((p, i) => position.set(p, i / group.length));
+}
+// Real projects come before examples.
 projects.sort((a, b) =>
   Number(a.example) - Number(b.example) ||
-  group(a) - group(b) ||
-  String(b.day).localeCompare(String(a.day)) ||
-  String(a.title).localeCompare(String(b.title))
+  position.get(a)! - position.get(b)! ||
+  typeRank.indexOf(String(a["type-id"])) - typeRank.indexOf(String(b["type-id"]))
 );
+
+// Lines of code and stars, for projects whose code is public on GitHub.
+const stats = await repoStats(projects.map((p) => String(p.repo)).filter(Boolean));
+for (const p of projects) {
+  p.code = stats[String(p.repo)]?.code ?? null;
+  p.stars = stats[String(p.repo)]?.stars ?? null;
+}
 
 Deno.mkdirSync("generated", { recursive: true });
 Deno.writeTextFileSync(
@@ -166,6 +202,10 @@ Deno.writeTextFileSync(
   stringify(types.map(({ id, label, meaning, colour, shape }) => ({
     id, label, meaning, colour, shape,
   })) as unknown as Record<string, unknown>),
+);
+Deno.writeTextFileSync(
+  "generated/stages.yml",
+  stringify(stages.map(({ id, label, meaning }) => ({ id, label, meaning }))),
 );
 console.log(
   `Checked ${files.length} projects. ${archived} archived and left out.`,

@@ -2,7 +2,8 @@ title: Software architecture and data engineering assistant
 summary: Instructions and a playbook for using Microsoft Copilot as a senior software architecture and data engineering assistant. Now replaced by AI guidance.
 link: https://github.com/kitmacleod/senior-software-architecture-and-data-engineering-AI-guidance
 access: open
-type: agent
+type: ai-guidance
+stage: prototype
 models: [GPT 6.2 Sol]
 tools: [Microsoft Copilot Premium]
 by: Kit

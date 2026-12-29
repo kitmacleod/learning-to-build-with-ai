@@ -1,0 +1,39 @@
+# The order projects appear in, most important first within each type.
+# Each line is a file name from projects/, without .yml. The page mixes the types,
+# so the top project of every type shows near the top.
+# A project that isn't listed here comes after the listed ones of its type, newest first.
+
+# Applications
+- future-climate-explorer
+- future-cropping-options
+- uk-ireland-soil-archives
+- uk-water-futures
+- storywall
+- river-model-assistant
+- uk-hydrology-model
+- freshwater-citizen-science-data
+- typescript-by-reviewing
+- species-datacube-explorer
+- hydrological-outlook
+- monthly-hydrological-summary
+- golf-weather-guide
+- learning-to-build-with-ai
+
+# AI guidance
+- building-with-ai
+- ai-guidance
+- ai-ready-data
+- learning-about-claude-science
+- llm-assistant-capabilities
+
+# Non-AI guidance
+- getting-research-material-online
+- getting-geospatial-data-into-an-app
+- comparing-structured-data-options
+- eflag-quick-start
+- camels-gb-guide
+- fdri-platform-guide
+
+# Skills and agents
+- skills
+- ask-the-data

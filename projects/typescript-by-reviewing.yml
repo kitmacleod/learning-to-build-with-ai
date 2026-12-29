@@ -1,8 +1,8 @@
 title: Learning TypeScript by reviewing it
 summary: A plan and six trial exercises for a small app that teaches people to read, question and correct TypeScript written by an AI agent.
 access: private
-type: app
+type: application
+stage: suggestion
 tools: [Claude]
 by: Kit
 date: 2026-12-22
-early: true

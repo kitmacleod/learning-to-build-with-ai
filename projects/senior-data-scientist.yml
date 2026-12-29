@@ -2,7 +2,8 @@ title: Senior data scientist
 summary: Instructions and a playbook for using an AI assistant as a data science collaborator. Now replaced by AI guidance.
 link: https://github.com/kitmacleod/senior-data-scientist-AI-guidance
 access: open
-type: agent
+type: ai-guidance
+stage: prototype
 models: [GPT 6.2 Sol]
 tools: [Microsoft Copilot Premium]
 by: Kit

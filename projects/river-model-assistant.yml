@@ -1,7 +1,8 @@
 title: River model assistant
 summary: Lets community catchment groups ask questions about their river, try wetter or drier weather, and see how far to trust the river flow model behind it.
 access: private
-type: app
+type: application
+stage: suggestion
 tools: [Claude]
 by: Kit
 date: 2026-12-22
