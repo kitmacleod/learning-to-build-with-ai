@@ -136,6 +136,10 @@ main:has(.hero) .quarto-listing { margin-top: 0; padding-top: 0; }
 .projects-table .code-base { min-width: 13rem; }
 .type-cell { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
 
+.note { margin: 2rem 0 0; }
+.note h2 { font-size: 1.15rem; margin: 0 0 0.35rem; padding: 0; border: 0; }
+.note p { max-width: 75ch; margin: 0; font-size: 0.95rem; }
+
 .type-list div { margin-bottom: 1.1rem; }
 .type-list dt { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; }
 .type-list dd { margin: 0.15rem 0 0 1.7rem; }

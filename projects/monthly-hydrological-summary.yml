@@ -1,9 +1,9 @@
 title: Automating the UK Monthly Hydrological Summary
-summary: An early proposal and trial, testing how closely open data can reproduce the published river flow maps. The findings need more checking.
+summary: An early trial that rebuilds river flow results from open data and checks the tables in 95 published issues. The findings need more checking.
 access: private
 type: application
 stage: suggestion
-code: Written proposal, with a trial checker not counted here
+code: Trial checker built, lines not counted yet
 tools: [Claude]
 by: Kit
 date: 2026-12-23

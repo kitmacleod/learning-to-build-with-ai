@@ -30,7 +30,9 @@ Edit `types.yml`. The filters, cards and "Add a project" page all read from it.
 
 ## Lines of code and stars
 
-[`scripts/repo-stats.ts`](scripts/repo-stats.ts) copies each public repository and counts the lines that aren't blank, and asks GitHub for the stars. The site is rebuilt every morning to keep these up to date. On your computer the figures are kept for a day in `generated/repo-stats.json`; delete that file to count again.
+[`scripts/repo-stats.ts`](scripts/repo-stats.ts) copies each public repository and counts the lines of its own code that aren't blank, tests and comments included, and asks GitHub for the stars. The site is rebuilt every morning to keep these up to date. On your computer the figures are kept for a day in `generated/repo-stats.json`; delete that file to count again.
+
+Left out: imported libraries and other dependencies, including copies kept in folders such as `vendor` and `node_modules` or as `.min.` files, built sites, pages that a project's own scripts write (listed under `GENERATED` in the script), data, settings such as YAML and JSON, and text such as Markdown. Styles and scripts inside an HTML file count as CSS and JavaScript.
 
 The site can't read private projects, so their entry gives the figures in an optional `code` field: lines per language, such as `code: { Python: 120, CSS: 30 }`, or a few words when there is no code to count, such as `code: Written proposal`. Count them the same way, without blank lines, and update them when the project changes. Stars show only once a project has one.
 
