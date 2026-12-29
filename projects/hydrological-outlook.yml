@@ -1,9 +1,9 @@
 title: Automating the UK Hydrological Outlook
-summary: Software to gather, compare and check information for the monthly outlook, while forecasters keep every decision. An early trial, with a checker built and tested on 84 past issues, using public documents only.
+summary: A first step towards software that gathers, compares and checks information for the monthly outlook, while forecasters keep every decision. So far it has a trial checker, run on 84 past issues and not yet reliable.
 access: private
 type: application
 stage: suggestion
-code: Trial checker built, lines not counted yet
+code: { Python: 432 }
 tools: [Claude]
 by: Kit
 date: 2026-12-23
