@@ -60,7 +60,7 @@ If you don't own this repository, GitHub will offer to open a pull request with 
 
 : {tbl-colwidths="[18,82]"}
 
-The site counts the lines of code and GitHub stars itself, for open projects with public code on GitHub. It leaves out blank lines, built pages and other people's libraries. The figures are updated every day, and stars show once a project has one.
+The site counts the lines of code and GitHub stars itself, for open projects with public code on GitHub. It counts code written for the project, including tests and comments. It leaves out blank lines, imported libraries and other dependencies, generated pages, data, settings such as YAML and JSON, and text such as Markdown. The figures are updated every day, and stars show once a project has one.
 
 The page mixes the types, so that some of each show near the top. Within a type, the order comes from [`order.yml`](https://github.com/kitmacleod/learning-to-build-with-ai/blob/main/order.yml). Projects not listed there come after the ones that are, newest first.
 

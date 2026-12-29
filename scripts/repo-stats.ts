@@ -13,8 +13,13 @@ const LANGUAGES: Record<string, string> = {
   cpp: "C++", cs: "C#", rb: "Ruby", php: "PHP",
   html: "HTML", ejs: "HTML", css: "CSS", scss: "CSS",
 };
-// Other people's code and built pages, which would swamp the project's own code.
-const SKIP = /(^|\/)(vendor|node_modules|site_libs|dist|build|_site|_freeze)\/|\.min\.|\.d\.ts$/i;
+// Outside libraries and built pages, which aren't the project's own code.
+const SKIP = /(^|\/)(vendor|node_modules|site_libs|dist|build|_site|_freeze)\/|\.min\.|(^|\/)worker-configuration\.d\.ts$/i;
+// Pages that a project's own scripts write, so counting them would count that work twice.
+const GENERATED = new Set([
+  "kitmacleod/future-climate-explorer/uk/methodology.html",
+  "kitmacleod/future-climate-explorer/europe/methodology.html",
+]);
 
 /** The "owner/name" of the repository behind a github.com or github.io address. */
 export function repoOf(link: unknown): string {
@@ -25,6 +30,23 @@ export function repoOf(link: unknown): string {
   }
   const owner = hostname.match(/^([\w-]+)\.github\.io$/)?.[1];
   return owner ? `${owner}/${first ?? hostname}` : "";
+}
+
+const filled = (text: string) => text.split("\n").filter((line) => line.trim() !== "").length;
+
+/** Lines per language in one file. The styles and scripts inside a web page count as CSS and JavaScript. */
+export function linesIn(language: string, text: string): Record<string, number> {
+  if (language !== "HTML") return { [language]: filled(text) };
+  const inside = { CSS: 0, JavaScript: 0 };
+  const rest = text.replace(
+    /<(style|script)\b([^>]*)>([\s\S]*?)<\/\1>/gi,
+    (whole, tag, attributes, content) => {
+      if (/type=["']?application\//i.test(attributes)) return whole; // Data, such as structured data.
+      inside[tag.toLowerCase() === "style" ? "CSS" : "JavaScript"] += filled(content);
+      return "";
+    },
+  );
+  return { HTML: filled(rest), ...inside };
 }
 
 async function countLines(repo: string): Promise<Record<string, number>> {
@@ -41,11 +63,12 @@ async function countLines(repo: string): Promise<Record<string, number>> {
     const lines: Record<string, number> = {};
     for (const path of paths) {
       const language = LANGUAGES[path.split(".").pop()!.toLowerCase()];
-      if (!language || SKIP.test(path) || (builtDocs && path.startsWith("docs/"))) continue;
+      if (!language || SKIP.test(path) || GENERATED.has(`${repo}/${path}`) || (builtDocs && path.startsWith("docs/"))) continue;
       if (!(await Deno.lstat(`${dir}/${path}`)).isFile) continue;
       const text = await Deno.readTextFile(`${dir}/${path}`);
-      const count = text.split("\n").filter((line) => line.trim() !== "").length;
-      lines[language] = (lines[language] ?? 0) + count;
+      for (const [name, count] of Object.entries(linesIn(language, text))) {
+        if (count > 0) lines[name] = (lines[name] ?? 0) + count;
+      }
     }
     return lines;
   } finally {
