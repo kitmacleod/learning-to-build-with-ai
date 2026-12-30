@@ -1,9 +1,10 @@
 title: Automating the UK Hydrological Outlook
-summary: A first step towards software that gathers, compares and checks information for the monthly outlook, while forecasters keep every decision. So far it has a trial checker, run on 84 past issues and not yet reliable.
+summary: Builds a briefing pack for forecasters, then drafts the page and map from the outlook they agree. People still decide, write and approve. A working example for discussion, not ready for real use.
 access: private
 type: application
 stage: suggestion
-code: { Python: 432 }
-tools: [Claude]
+code: 759 lines of Python, plus 994 shared with the Monthly Hydrological Summary
+models: [Opus 5.6]
+tools: [Claude Code]
 by: Kit
 date: 2026-12-23
