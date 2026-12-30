@@ -1,9 +1,9 @@
 title: UK hydrology model
-summary: An early design for a near-real-time model of UK river flows, combining several models and built on open data. No model code has been written yet.
+summary: Models daily river flow for gauged catchments in Great Britain, using open data and two models so far. It runs on past data, with near-real-time running under way. Early research, and not online yet.
 access: private
 type: application
 stage: suggestion
-code: 72 lines of Python, all tests so far
+code: { Python: 3083, TypeScript: 1019, CSS: 163, HTML: 38, Shell: 30 }
 models: [Opus 5.6]
 tools: [Claude Code]
 by: Kit

@@ -1,9 +1,10 @@
 title: Automating the UK Monthly Hydrological Summary
-summary: An early trial that checks the tables in 95 past issues and rebuilds river flow results from open data. The findings need more checking.
+summary: Collects open data, lists odd values for a person to check, and builds the tables, maps, charts and a fact sheet. People still write and approve. A working example for discussion, not ready for real use.
 access: private
 type: application
 stage: suggestion
-code: { Python: 147 }
-tools: [Claude]
+code: 538 lines of Python, plus 994 shared with the Hydrological Outlook
+models: [Opus 5.6]
+tools: [Claude Code]
 by: Kit
 date: 2026-12-23
