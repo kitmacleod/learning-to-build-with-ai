@@ -1,9 +1,9 @@
 title: UK hydrology model
-summary: Models daily river flow for gauged catchments in Great Britain, using open data and two models so far. It runs on past data, with near-real-time running under way. Early research, and not online yet.
-access: private
+summary: Models daily river flow for gauged catchments in Great Britain, using open data and two models so far. A map shows how well each catchment is modelled on past data. Early research, not a flood warning service.
+link: https://kitmacleod.github.io/uk-hydrology-model/
+access: open
 type: application
-stage: suggestion
-code: { Python: 3083, TypeScript: 1019, CSS: 163, HTML: 38, Shell: 30 }
+stage: prototype
 models: [Opus 5.6]
 tools: [Claude Code]
 by: Kit
