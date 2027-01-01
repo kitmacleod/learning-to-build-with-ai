@@ -1,0 +1,10 @@
+title: UK rainfall benchmark
+summary: Compares four rainfall datasets for 671 river catchments in Great Britain, to help people choose between them. A first version that shows where they differ, but not yet which is right.
+link: https://github.com/kitmacleod/uk-rainfall-benchmark
+access: open
+type: application
+stage: prototype
+models: [Opus 5.6]
+tools: [Claude Code]
+by: Kit
+date: 2027-01-01

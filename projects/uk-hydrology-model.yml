@@ -1,5 +1,5 @@
 title: UK hydrology model
-summary: Models daily river flow for gauged catchments in Great Britain, using open data and two models so far. A map shows how well each catchment is modelled on past data. Early research, not a flood warning service.
+summary: Models daily river flow for gauged catchments in Great Britain, using open data. A map shows how well two models do on past data, and the latest flows from one that runs daily. Early research, not a flood warning service.
 link: https://kitmacleod.github.io/uk-hydrology-model/
 access: open
 type: application

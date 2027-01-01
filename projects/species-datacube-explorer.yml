@@ -1,6 +1,6 @@
 title: Species datacube explorer
 summary: A 3D view of trends by species group, UK nation and decade. It uses made-up data for now.
-link: https://github.com/kitmacleod/species-datacube-explorer
+link: https://kitmacleod.github.io/species-datacube-explorer/
 access: open
 type: application
 stage: prototype
