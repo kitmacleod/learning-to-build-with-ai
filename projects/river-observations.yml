@@ -1,0 +1,10 @@
+title: River observations
+summary: A design for comparing what volunteers observe in rivers with gauges and models, and recording why they differ. It begins with the River Chess. No volunteer data has been added yet.
+link: https://kitmacleod.github.io/river-observations/
+access: open
+type: application
+stage: prototype
+models: [Opus 5.6]
+tools: [Claude Code]
+by: Kit
+date: 2027-01-01
