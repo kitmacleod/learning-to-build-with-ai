@@ -5,6 +5,7 @@ project:
   render:
     - index.qmd
     - add.qmd
+    - arrange.qmd
 
 website:
   title: "Learning to build with AI"
