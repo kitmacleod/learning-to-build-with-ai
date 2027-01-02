@@ -168,31 +168,23 @@ if (problems.length > 0) {
   Deno.exit(1);
 }
 
-// Within a type, projects follow order.yml, then newest first. The types are then
-// spread evenly through the page, so that each one shows near the top.
-const byType = new Map<unknown, Entry[]>();
-for (const p of projects) {
-  byType.set(p["type-id"], [...(byType.get(p["type-id"]) ?? []), p]);
-}
+// The page follows order.yml from top to bottom. Projects that aren't listed there
+// go first if they are open, newest at the top, and last if they are private.
 const rank = (p: Entry) => {
   const i = order.indexOf(String(p.id));
-  return i < 0 ? order.length : i;
+  if (i >= 0) return i;
+  return p.access === "open" ? -1 : order.length;
 };
-const typeRank = [...typeById.keys()];
-const position = new Map<Entry, number>();
-for (const group of byType.values()) {
-  group.sort((a, b) =>
-    rank(a) - rank(b) ||
-    String(b.day).localeCompare(String(a.day)) ||
-    String(a.title).localeCompare(String(b.title))
-  );
-  group.forEach((p, i) => position.set(p, i / group.length));
+const unlisted = projects.map((p) => String(p.id)).filter((id) => !order.includes(id));
+if (unlisted.length > 0) {
+  console.warn(`Not in order.yml yet: ${unlisted.join(", ")}.`);
 }
 // Real projects come before examples.
 projects.sort((a, b) =>
   Number(a.example) - Number(b.example) ||
-  position.get(a)! - position.get(b)! ||
-  typeRank.indexOf(String(a["type-id"])) - typeRank.indexOf(String(b["type-id"]))
+  rank(a) - rank(b) ||
+  String(b.day).localeCompare(String(a.day)) ||
+  String(a.title).localeCompare(String(b.title))
 );
 
 // A project has a picture when assets/pictures holds one with its file name.

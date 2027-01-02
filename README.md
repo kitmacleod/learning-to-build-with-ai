@@ -22,7 +22,7 @@ If you are unsure between two, pick the earlier one. Change the stage when the p
 
 ## Change the order
 
-Edit `order.yml`. It ranks the projects within each type, and the page then mixes the types.
+Edit `order.yml`. The page follows it from top to bottom, so moving a line moves that card. A project that isn't listed still appears: first if it is open, last if it is private.
 
 ## Change the project types
 
