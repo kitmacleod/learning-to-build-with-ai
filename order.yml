@@ -1,39 +1,33 @@
-# The order projects appear in, most important first within each type.
-# Each line is a file name from projects/, without .yml. The page mixes the types,
-# so the top project of every type shows near the top.
-# A project that isn't listed here comes after the listed ones of its type, newest first.
-
-# Applications
+# The order projects appear in on the page, first to last.
+# Each line is a file name from projects/, without .yml. Move a line to move its card.
+# Projects that aren't listed still appear: open ones first, newest at the top, and
+# private ones last.
 - future-climate-explorer
+- building-with-ai
+- getting-research-material-online
+- skills
+- uk-ireland-rainfall-benchmark
+- river-observations
 - future-cropping-options
 - uk-ireland-soil-archives
+- getting-geospatial-data-into-an-app
 - uk-water-futures
+- ai-guidance
 - storywall
 - river-model-assistant
+- comparing-structured-data-options
 - uk-hydrology-model
+- ai-ready-data
 - freshwater-citizen-science-data
 - typescript-by-reviewing
+- eflag-quick-start
+- ask-the-data
 - species-datacube-explorer
+- learning-about-claude-science
 - hydrological-outlook
+- camels-gb-guide
 - monthly-hydrological-summary
 - golf-weather-guide
-- learning-to-build-with-ai
-
-# AI guidance
-- building-with-ai
-- ai-guidance
-- ai-ready-data
-- learning-about-claude-science
 - llm-assistant-capabilities
-
-# Non-AI guidance
-- getting-research-material-online
-- getting-geospatial-data-into-an-app
-- comparing-structured-data-options
-- eflag-quick-start
-- camels-gb-guide
+- learning-to-build-with-ai
 - fdri-platform-guide
-
-# Skills and agents
-- skills
-- ask-the-data

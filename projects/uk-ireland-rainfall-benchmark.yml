@@ -1,0 +1,10 @@
+title: UK and Ireland rainfall benchmark
+summary: Compares rainfall datasets for the UK and Ireland, to help people choose between them. First results cover four datasets in Great Britain, and show where they differ but not yet which is right.
+link: https://kitmacleod.github.io/uk-ireland-rainfall-benchmark/
+access: open
+type: application
+stage: prototype
+models: [Opus 5.6]
+tools: [Claude Code]
+by: Kit
+date: 2027-01-01
