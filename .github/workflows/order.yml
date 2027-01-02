@@ -1,0 +1,55 @@
+# Saves the card order that the owner set on the site's "Arrange the projects" page.
+# That page opens an issue titled "Set the card order" holding the new list. This
+# writes the list to order.yml, publishes the site and closes the issue. Issues
+# from anyone else are ignored.
+name: Set the card order
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+concurrency:
+  group: card-order
+
+jobs:
+  save:
+    if: >-
+      github.event.issue.title == 'Set the card order' &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Write order.yml
+        env:
+          # Passed as data, never placed in a command.
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node scripts/set-order.mjs
+      - name: Save and publish
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            gh issue close "$NUMBER" --comment "The cards were already in this order."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Set the card order (#$NUMBER)" order.yml
+          git push origin HEAD:main
+          # A push made with this token doesn't start other workflows, so ask.
+          gh workflow run publish.yml --ref main
+          gh issue close "$NUMBER" --comment "Saved. The site will show the new order in a few minutes."
+      - name: Say that it failed
+        if: failure()
+        run: gh issue comment "$NUMBER" --body "The order wasn't saved. [See why]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."

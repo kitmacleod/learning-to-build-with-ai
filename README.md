@@ -22,7 +22,9 @@ If you are unsure between two, pick the earlier one. Change the stage when the p
 
 ## Change the order
 
-Edit `order.yml`. The page follows it from top to bottom, so moving a line moves that card. A project that isn't listed still appears: first if it is open, last if it is private.
+Open [Arrange the projects](https://kitmacleod.github.io/learning-to-build-with-ai/arrange.html), move the projects, choose "Save on GitHub" and press "Create". That opens an issue holding the new order, and [`order.yml` in the workflows folder](.github/workflows/order.yml) saves it, publishes the site and closes the issue. It ignores issues from anyone but the repository's owner.
+
+To do it by hand instead, edit `order.yml`. The page follows it from top to bottom, so moving a line moves that card. A project that isn't listed still appears: first if it is open, last if it is private.
 
 ## Change the project types
 
